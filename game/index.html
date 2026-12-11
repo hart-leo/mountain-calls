@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10141f; color: #e6e2d4;
+         font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+  #wrap { display: flex; gap: 14px; padding: 12px; align-items: flex-start; }
+  #map { margin: 0; background: #161c2c; border: 2px solid #3a4a66; border-radius: 10px;
+         padding: 10px 12px; font-size: 15px; line-height: 17px; letter-spacing: 2px;
+         white-space: pre; cursor: pointer; user-select: none; }
+  #side { width: 340px; max-height: 96vh; overflow: auto; background: #161c2c;
+          border: 2px solid #3a4a66; border-radius: 10px; padding: 12px 16px; font-size: 13px; }
+  #side h1 { font-size: 17px; letter-spacing: 1px; color: #ffd75e; margin: 2px 0; }
+  #side h2 { font-size: 13px; color: #7ee8d8; margin: 12px 0 4px; text-transform: uppercase; }
+  #side p { margin: 4px 0; line-height: 1.45; }
+  .sub { opacity: .75; } .region { font-size: 16px; color: #fff; }
+  .region span { opacity: .6; font-size: 12px; }
+  .phase { color: #ffd75e; font-weight: bold; }
+  .log p { opacity: .88; border-left: 3px solid #3a4a66; padding-left: 8px; }
+  .keys, .legend { opacity: .78; font-size: 12px; }
+  .overlay { position: fixed; inset: 0; background: rgba(8,10,18,.72);
+             display: flex; align-items: center; justify-content: center; }
+  .card { background: #1a2236; border: 2px solid #ffd75e; border-radius: 14px;
+          padding: 28px 36px; text-align: center; max-width: 640px; }
+  .card h1 { color: #ffd75e; letter-spacing: 2px; }
+  .card button { background: #ffd75e; color: #161c2c; border: 0; border-radius: 8px;
+                 padding: 9px 18px; font: inherit; font-weight: bold; cursor: pointer; margin: 4px; }
+  .card input { font: inherit; background: #10141f; color: #fff;
+                border: 1px solid #3a4a66; border-radius: 6px; padding: 6px; }
+  .credit { opacity: .6; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <pre id="map" aria-label="ASCII map of the nine-region mountain pass"></pre>
+  <aside id="side"></aside>
+</div>
+<div id="overlay"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
